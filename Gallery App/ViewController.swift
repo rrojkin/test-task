@@ -20,9 +20,25 @@ class ViewController: UIViewController {
         collection.backgroundColor = .blue
         return collection
     }()
+    var photos: [Photo] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        let networkManager = NetworkManager()
+        
+        networkManager.loadNext { result in
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let newPhotos):
+                    self.photos.append(contentsOf: newPhotos)
+                case .failure(let error):
+                    print(error)
+                }
+            }
+        }
+
+        
         
         view.addSubview(photoCollection)
         
