@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		44A6F1822F47930500A72D2C /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 44A6F1812F47930500A72D2C /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		44A6F1572F4498BC00A72D2C /* Gallery App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Gallery App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				44A6F1822F47930500A72D2C /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = "Gallery App";
 			packageProductDependencies = (
+				44A6F1812F47930500A72D2C /* Kingfisher */,
 			);
 			productName = "Gallery App";
 			productReference = 44A6F1572F4498BC00A72D2C /* Gallery App.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = 44A6F14E2F4498BC00A72D2C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				44A6F1802F47930500A72D2C /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 44A6F1582F4498BC00A72D2C /* Products */;
 			projectDirPath = "";
@@ -341,6 +350,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		44A6F1802F47930500A72D2C /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		44A6F1812F47930500A72D2C /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 44A6F1802F47930500A72D2C /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 44A6F14F2F4498BC00A72D2C /* Project object */;
 }
