@@ -12,4 +12,5 @@ struct Photo: Codable {
     let width: Int
     let height: Int
     let urls: Urls
+    let description: String?
 }
