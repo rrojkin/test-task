@@ -25,6 +25,10 @@ class PhotoCollectionCell: UICollectionViewCell {
         image.image = UIImage(systemName: "heart")
         image.tintColor = .white
         image.isHidden = true
+        image.layer.shadowColor = UIColor.black.cgColor
+        image.layer.shadowRadius = 5
+        image.layer.shadowOffset = .init(width: 0, height: 0)
+        image.layer.shadowOpacity = 0.2
         
         image.isUserInteractionEnabled = true
         let tap = UITapGestureRecognizer(target: self, action: #selector(heartTapped(_:)))
