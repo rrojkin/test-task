@@ -19,7 +19,6 @@ class MainView: UIViewController {
         collection.dataSource = self
         collection.delegate = self
         collection.register(PhotoCollectionCell.self, forCellWithReuseIdentifier: String(describing: PhotoCollectionCell.self))
-        collection.backgroundColor = .blue
         return collection
     }()
     
