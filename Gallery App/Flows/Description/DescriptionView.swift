@@ -1,0 +1,196 @@
+//
+//  DescriptionView.swift
+//  Gallery App
+//
+//  Created by Antony Razhnou on 2/24/26.
+//
+
+import Foundation
+import UIKit
+import Kingfisher
+
+class DescriptionView: UIViewController {
+    let viewModel: DescriptionViewModel
+    
+    init(viewModel: DescriptionViewModel) {
+        self.viewModel = viewModel
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    private var imageHeightConstraint: NSLayoutConstraint?
+    
+    let imageView: UIImageView = {
+        let image = UIImageView()
+        image.translatesAutoresizingMaskIntoConstraints = false
+        image.contentMode = .scaleAspectFit
+        image.backgroundColor = .clear
+        image.layer.shadowColor = UIColor.black.cgColor
+        image.layer.shadowOpacity = 1.0
+        image.layer.shadowRadius = 35.0
+        return image
+    }()
+    
+    let descrLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.font = UIFont.systemFont(ofSize: 16.0)
+        label.numberOfLines = -1
+        label.textColor = .white
+        label.textAlignment = .center
+        label.text = "Test text"
+        label.isHidden = true
+        return label
+    }()
+    
+    lazy var likeImageView: UIImageView = {
+        let image = UIImageView()
+        image.contentMode = .scaleAspectFit
+        image.translatesAutoresizingMaskIntoConstraints = false
+        image.image = UIImage(systemName: "heart")
+        image.tintColor = .white
+        image.isHidden = true
+        image.layer.shadowColor = UIColor.black.cgColor
+        image.layer.shadowRadius = 5
+        image.layer.shadowOffset = .init(width: 0, height: 0)
+        image.layer.shadowOpacity = 0.2
+        
+        image.isUserInteractionEnabled = true
+        let tap = UITapGestureRecognizer(target: self, action: #selector(heartTapped(_:)))
+        image.addGestureRecognizer(tap)
+        
+        return image
+    }()
+    
+    private var loadIndicator: UIActivityIndicatorView = {
+        let indicator = UIActivityIndicatorView(style: .large)
+        indicator.translatesAutoresizingMaskIntoConstraints = false
+        indicator.hidesWhenStopped = true
+        indicator.color = .white
+        return indicator
+    }()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.view.backgroundColor = .black.withAlphaComponent(0.65)
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(backgroundTapped))
+        self.view.addGestureRecognizer(tap)
+        let swipeLeft = UISwipeGestureRecognizer(target: self, action: #selector(swipeLeft))
+        swipeLeft.direction = .left
+        self.view.addGestureRecognizer(swipeLeft)
+        let swipeRight = UISwipeGestureRecognizer(target: self, action: #selector(swipeRight))
+        swipeRight.direction = .right
+        self.view.addGestureRecognizer(swipeRight)
+        
+        setupView()
+        setupConstraints()
+    }
+    
+    @objc func backgroundTapped() {
+        dismiss(animated: false)
+    }
+    
+    func setupView() {
+        self.view.addSubview(imageView)
+        self.view.addSubview(descrLabel)
+        self.view.addSubview(likeImageView)
+        self.view.addSubview(loadIndicator)
+        
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: "heart.fill") : UIImage(systemName: "heart")
+        self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
+        loadImage(with: self.viewModel.currentPhoto.urls.regular)
+    }
+    
+    func setupConstraints() {
+        NSLayoutConstraint.activate([
+            imageView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+            imageView.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
+        ])
+        
+        imageHeightConstraint = imageView.heightAnchor.constraint(
+            equalTo: imageView.widthAnchor,
+            multiplier: viewModel.ratio
+        )
+        imageHeightConstraint?.isActive = true
+
+        NSLayoutConstraint.activate([
+            descrLabel.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 16),
+            descrLabel.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -16),
+            descrLabel.topAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: 16),
+            descrLabel.bottomAnchor.constraint(lessThanOrEqualTo: self.view.bottomAnchor, constant: -16)
+        ])
+        
+        NSLayoutConstraint.activate([
+            likeImageView.bottomAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: -16.0),
+            likeImageView.trailingAnchor.constraint(equalTo: self.imageView.trailingAnchor,constant: -16.0),
+            likeImageView.heightAnchor.constraint(equalToConstant: 48.0),
+            likeImageView.widthAnchor.constraint(equalToConstant: 48.0)
+        ])
+        
+        NSLayoutConstraint.activate([
+            loadIndicator.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+            loadIndicator.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
+            loadIndicator.widthAnchor.constraint(equalToConstant: 32.0),
+            loadIndicator.heightAnchor.constraint(equalToConstant: 32.0)
+        ])
+    }
+    
+    private func loadImage(with stringURL: String) {
+        self.loadIndicator.startAnimating()
+        
+        guard let url = URL(string: stringURL) else {
+            imageView.image = nil
+            return
+        }
+        
+        imageView.kf.indicatorType = .activity // trying kingfisher indicator
+        imageView.kf.setImage(with: url) { result in
+            switch result {
+            case .success(let value):
+                self.descrLabel.isHidden = false
+                self.likeImageView.isHidden = false
+                print("Loaded:", value.source.url?.absoluteString ?? "")
+                self.loadIndicator.stopAnimating()
+            case .failure(let error):
+                print("Failed:", error)
+            }
+        }
+    }
+    
+    @objc private func heartTapped(_ recognizer: UITapGestureRecognizer) {
+        let heartFilled = UIImage(systemName: "heart.fill")
+        let heartEmpty = UIImage(systemName: "heart")
+        self.viewModel.toggleLike()
+        self.viewModel.updateCollectionCell?()
+        likeImageView.image = (likeImageView.image == heartEmpty) ? heartFilled : heartEmpty
+    }
+    
+    @objc private func swipeLeft() {
+        if self.viewModel.goNext() { updateUI() }
+    }
+    
+    @objc private func swipeRight() {
+        if self.viewModel.goPrev() { updateUI() }
+    }
+    
+    func updateUI() {
+        self.descrLabel.isHidden = true
+        self.likeImageView.isHidden = true
+        
+        self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: "heart.fill") : UIImage(systemName: "heart")
+        
+        imageHeightConstraint?.isActive = false
+        imageHeightConstraint = imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor, multiplier: self.viewModel.ratio)
+        imageHeightConstraint?.isActive = true
+        
+        loadImage(with: self.viewModel.currentPhoto.urls.regular)
+        
+        self.view.layoutIfNeeded()
+    }
+}
