@@ -148,7 +148,6 @@ class DescriptionView: UIViewController {
             return
         }
         
-        imageView.kf.indicatorType = .activity // trying kingfisher indicator
         imageView.kf.setImage(with: url) { result in
             switch result {
             case .success(let value):
@@ -157,7 +156,7 @@ class DescriptionView: UIViewController {
                 print("Loaded:", value.source.url?.absoluteString ?? "")
                 self.loadIndicator.stopAnimating()
             case .failure(let error):
-                print("Failed:", error)
+                self.showImageErrorUI(message: self.prettyKingfisherError(error))
             }
         }
     }
@@ -192,5 +191,36 @@ class DescriptionView: UIViewController {
         loadImage(with: self.viewModel.currentPhoto.urls.regular)
         
         self.view.layoutIfNeeded()
+    }
+    
+    private func showImageErrorUI(message: String) {        
+        let alert = UIAlertController(title: "Image failed to load", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
+            guard let self else { return }
+            self.dismiss(animated: false)
+        })
+        alert.addAction(UIAlertAction(title: "Retry", style: .default) { [weak self] _ in
+            guard let self else { return }
+            self.loadImage(with: self.viewModel.currentPhoto.urls.regular)
+        })
+        present(alert, animated: true)
+    }
+    
+    private func prettyKingfisherError(_ error: KingfisherError) -> String {
+        if case .requestError(let reason) = error {
+            switch reason {
+            case .taskCancelled:
+                return "Request was cancelled."
+            default:
+                return "Network issue while loading the image."
+            }
+        }
+        if case .responseError = error {
+            return "Server returned an invalid response."
+        }
+        if case .cacheError = error {
+            return "Cache error."
+        }
+        return "Could not load the image. Please try again."
     }
 }
