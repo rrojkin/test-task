@@ -16,7 +16,7 @@ final class MainViewModel {
     
     var onInitialReload: (() -> Void)?
     var onInsertItems: ((_ indexPaths: [IndexPath]) -> Void)?
-    var onError: ((_ message: String) -> Void)?
+    var onError: ((_ message: String, _ retry: (() -> Void)?) -> Void)?
     
     func loadInitial() {
         networkManager.loadNext { [weak self] result in
@@ -27,7 +27,7 @@ final class MainViewModel {
                     self.photoCollection = newPhotos
                     self.onInitialReload?()
                 case .failure(let error):
-                    self.onError?(error.localizedDescription)
+                    self.onError?(error.localizedDescription, { [weak self] in self?.loadInitial() })
                 }
             }
         }
@@ -66,8 +66,11 @@ final class MainViewModel {
                     self.onInsertItems?(indexPaths)
                     
                 case .failure(let error):
-                    self.onError?(error.localizedDescription)
-                    // Optional: allow retry next time user reaches trigger
+                    self.onError?(error.localizedDescription, { [weak self] in
+                        guard let self else { return }
+                        self.state.lastTriggeredItemCount = -1
+                        self.tryLoadNextIfNeeded(currentIndex: currentIndex)
+                    })
                 }
             }
         }

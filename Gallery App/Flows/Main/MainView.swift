@@ -46,8 +46,16 @@ class MainView: UIViewController {
             }
         }
         
-        viewModel.onError = { message in
-            print("VM error:", message)
+        viewModel.onError = { [weak self] message, retry in
+            guard let self else { return }
+            let alert = UIAlertController(title: "Oops", message: message, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            if let retry {
+                alert.addAction(UIAlertAction(title: "Retry", style: .default) { _ in retry() })
+            }
+            
+            self.present(alert, animated: true)
         }
     }
     
