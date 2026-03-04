@@ -24,9 +24,17 @@ extension MainView: UICollectionViewDelegate {
             index: indexPath.item
         )
         
-        detailVM.updateCollectionCell = { [weak self] index in
+        detailVM.onUpdate = { [weak self] update in
             guard let self else { return }
-            self.photoCollection.reloadItems(at: [IndexPath(item: index, section: 0)])
+            
+            switch update {
+            case .reloadItem(let index):
+                self.photoCollection.reloadItems(at: [IndexPath(item: index, section: 0)])
+                
+            case .reloadAll:
+                self.photoCollection.reloadData()
+                self.photoCollection.collectionViewLayout.invalidateLayout()
+            }
         }
         
         let detailVC = DescriptionView(viewModel: detailVM)
