@@ -7,11 +7,17 @@
 
 import Foundation
 
+enum DescriptionUpdate {
+    case reloadAll
+    case reloadItem(Int)
+}
+
 protocol DescriptionViewModelProtocol {
     var currentPhoto: Photo { get }
     var ratio: CGFloat { get }
     var isLiked: Bool { get }
-    var updateCollectionCell: ((_ index: Int) -> Void)? { get }
+    
+    var onUpdate: ((DescriptionUpdate) -> Void)? { get set }
     
     func goNext() -> Bool
     func goPrev() -> Bool

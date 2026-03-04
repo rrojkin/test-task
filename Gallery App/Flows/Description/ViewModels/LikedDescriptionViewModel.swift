@@ -17,7 +17,8 @@ final class LikedDescriptionViewModel: DescriptionViewModelProtocol {
     private var likedPhotos: [FavoritePhotoItem]
     private(set) var index: Int
     
-    var updateCollectionCell: ((_ index: Int) -> Void)?
+//    var onLikeChanged: ((_ index: Int?) -> Void)?
+    var onUpdate: ((DescriptionUpdate) -> Void)?
     
     init(photosStore: PhotosStore, likedStore: FavoritesStore, photo: FavoritePhotoItem) {
         self.photosStore = photosStore
@@ -55,7 +56,7 @@ final class LikedDescriptionViewModel: DescriptionViewModelProtocol {
     
     func toggleLike() {
         likedStore.toggle(photo: currentPhoto)
-        self.likedPhotos = likedStore.allFavorites()
-        updateCollectionCell?(0)
+        likedPhotos = likedStore.allFavorites()
+        onUpdate?(.reloadAll)
     }
 }

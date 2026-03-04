@@ -12,7 +12,7 @@ extension FavoritesView: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let detailVM = LikedDescriptionViewModel(photosStore: self.viewModel.photosStore, likedStore: self.viewModel.likedStore, photo: self.viewModel.getItem(at: indexPath.item))
         
-        detailVM.updateCollectionCell = { [weak self] index in
+        detailVM.onUpdate = { [weak self] _ in
             guard let self else { return }
             self.viewModel.reloadAll()
         }
