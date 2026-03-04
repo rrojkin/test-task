@@ -14,9 +14,9 @@ extension MainView: MasonryLayoutDelegate {
                         heightForItemAt indexPath: IndexPath,
                         columnWidth: CGFloat) -> CGFloat {
         
-        guard !viewModel.photoCollection.isEmpty else { return 250 }
+        guard viewModel.sharedPhotosStore.count > 0 else { return 250 }
         
-        let photo = viewModel.photoCollection[indexPath.item]
+        let photo = viewModel.sharedPhotosStore.photos[indexPath.item]
         let ratio = CGFloat(photo.height) / CGFloat(photo.width)
         return columnWidth * ratio
     }

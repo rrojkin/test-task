@@ -8,7 +8,16 @@
 import UIKit
 
 class MainView: UIViewController {
-    let viewModel = MainViewModel()
+    var viewModel: MainViewModel
+    
+    init(vm: MainViewModel) {
+        self.viewModel = vm
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     lazy var photoCollection: UICollectionView = {
         let layout = MasonryLayout()
@@ -29,6 +38,13 @@ class MainView: UIViewController {
         setupViewModel()
     
         viewModel.loadInitial()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        let visible = self.photoCollection.indexPathsForVisibleItems
+        self.photoCollection.reloadItems(at: visible)
     }
     
     private func setupViewModel() {

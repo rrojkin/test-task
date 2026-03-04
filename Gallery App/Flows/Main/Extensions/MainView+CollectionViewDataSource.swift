@@ -10,14 +10,14 @@ import UIKit
 
 extension MainView: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return self.viewModel.photoCollection.count == 0 ? 20 : self.viewModel.photoCollection.count
+        return self.viewModel.sharedPhotosStore.count == 0 ? 20 : self.viewModel.sharedPhotosStore.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = self.photoCollection.dequeueReusableCell(withReuseIdentifier: String(describing: PhotoCollectionCell.self), for: indexPath) as! PhotoCollectionCell
-        if self.viewModel.photoCollection.count > 0 {
+        if self.viewModel.sharedPhotosStore.count > 0 {
             // urls.small looks much much better
-            let photoString = self.viewModel.photoCollection[indexPath.item].urls.thumb
+            let photoString = self.viewModel.sharedPhotosStore.photos[indexPath.item].urls.thumb
             cell.configure(with:PhotoCollectionViewModel(isLiked: self.viewModel.isLiked(at: indexPath.item), url: photoString, onLikeTapped: {
                 self.viewModel.toggleLike(at: indexPath.item)
             }))
@@ -32,11 +32,11 @@ extension MainView: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let screenWidth = UIScreen.main.bounds.width * 0.5
         
-        if self.viewModel.photoCollection.isEmpty {
+        if self.viewModel.sharedPhotosStore.photos.isEmpty {
             return CGSize(width: UIScreen.main.bounds.width * 0.5, height: 250)
         }
         
-        let multiplier = CGFloat(self.viewModel.photoCollection[indexPath.item].height) / CGFloat(self.viewModel.photoCollection[indexPath.item].width)
+        let multiplier = CGFloat(self.viewModel.sharedPhotosStore.photos[indexPath.item].height) / CGFloat(self.viewModel.sharedPhotosStore.photos[indexPath.item].width)
         
         return CGSize(width: screenWidth, height: screenWidth * multiplier)
     }
