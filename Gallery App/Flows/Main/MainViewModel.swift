@@ -11,13 +11,13 @@ import Foundation
 
 final class MainViewModel {
     private let photosStore: PhotosStore
-    private let likedStore: CoreDataFavoritesStore
+    private let likedStore: FavoritesStore
     
     var onInitialReload: (() -> Void)?
     var onInsertItems: ((_ indexPaths: [IndexPath]) -> Void)?
     var onError: ((_ message: String, _ retry: (() -> Void)?) -> Void)?
     
-    init(photosStore: PhotosStore, likedStore: CoreDataFavoritesStore) {
+    init(photosStore: PhotosStore, likedStore: FavoritesStore) {
         self.photosStore = photosStore
         self.likedStore = likedStore
         
@@ -41,5 +41,5 @@ final class MainViewModel {
     }
     
     var sharedPhotosStore: PhotosStore { photosStore }
-    var sharedLikedStore: CoreDataFavoritesStore { likedStore }
+    var sharedLikedStore: FavoritesStore { likedStore }
 }

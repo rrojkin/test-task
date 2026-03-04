@@ -11,7 +11,7 @@ import Kingfisher
 
 final class LikedDescriptionViewModel: DescriptionViewModelProtocol {
     private let photosStore: PhotosStore
-    private let likedStore: CoreDataFavoritesStore
+    private let likedStore: FavoritesStore
     internal var currentPhoto: Photo
     
     private var likedPhotos: [FavoritePhotoItem]
@@ -19,7 +19,7 @@ final class LikedDescriptionViewModel: DescriptionViewModelProtocol {
     
     var updateCollectionCell: ((_ index: Int) -> Void)?
     
-    init(photosStore: PhotosStore, likedStore: CoreDataFavoritesStore, photo: FavoritePhotoItem) {
+    init(photosStore: PhotosStore, likedStore: FavoritesStore, photo: FavoritePhotoItem) {
         self.photosStore = photosStore
         self.likedStore = likedStore
         self.currentPhoto = photo.photo

@@ -11,12 +11,12 @@ import Kingfisher
 
 final class DescriptionViewModel: DescriptionViewModelProtocol {
     private let photosStore: PhotosStore
-    private let likedStore: CoreDataFavoritesStore
+    private let likedStore: FavoritesStore
     private(set) var index: Int
     
     var updateCollectionCell: ((_ index: Int) -> Void)?
     
-    init(photosStore: PhotosStore, likedStore: CoreDataFavoritesStore, index: Int) {
+    init(photosStore: PhotosStore, likedStore: FavoritesStore, index: Int) {
         self.photosStore = photosStore
         self.likedStore = likedStore
         self.index = index

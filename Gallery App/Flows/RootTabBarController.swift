@@ -11,7 +11,7 @@ import UIKit
 final class RootTabBarController: UITabBarController {
     
     private let layout: MasonryLayout = MasonryLayout()
-    private let likedStore: CoreDataFavoritesStore = CoreDataFavoritesStore()
+    private let likedStore: FavoritesStore = CoreDataFavoritesStore()
     private let photosStore = PhotosStore()
     
     override func viewDidLoad() {

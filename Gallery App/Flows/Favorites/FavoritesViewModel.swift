@@ -10,10 +10,10 @@ import UIKit
 
 final class FavoritesViewModel {
     let photosStore: PhotosStore
-    let likedStore: CoreDataFavoritesStore
+    let likedStore: FavoritesStore
     private var likedPhotos: [FavoritePhotoItem] = []
     
-    init(photosStore: PhotosStore, likedStore: CoreDataFavoritesStore) {
+    init(photosStore: PhotosStore, likedStore: FavoritesStore) {
         self.photosStore = photosStore
         self.likedStore = likedStore
     }
