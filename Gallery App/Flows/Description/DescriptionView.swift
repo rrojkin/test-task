@@ -10,9 +10,9 @@ import UIKit
 import Kingfisher
 
 class DescriptionView: UIViewController {
-    let viewModel: DescriptionViewModel
+    let viewModel: DescriptionViewModelProtocol
     
-    init(viewModel: DescriptionViewModel) {
+    init(viewModel: DescriptionViewModelProtocol) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
@@ -165,7 +165,6 @@ class DescriptionView: UIViewController {
         let heartFilled = UIImage(systemName: "heart.fill")
         let heartEmpty = UIImage(systemName: "heart")
         self.viewModel.toggleLike()
-        self.viewModel.updateCollectionCell?()
         likeImageView.image = (likeImageView.image == heartEmpty) ? heartFilled : heartEmpty
     }
     
@@ -193,7 +192,7 @@ class DescriptionView: UIViewController {
         self.view.layoutIfNeeded()
     }
     
-    private func showImageErrorUI(message: String) {        
+    private func showImageErrorUI(message: String) {
         let alert = UIAlertController(title: "Image failed to load", message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
             guard let self else { return }
