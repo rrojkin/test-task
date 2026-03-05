@@ -48,11 +48,11 @@ final class FavoritesView: UIViewController {
     private func setupViewModel() {
         viewModel.onError = { [weak self] message, retry in
             guard let self else { return }
-            let alert = UIAlertController(title: "Oops", message: message, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            let alert = UIAlertController(title: Strings.Alert.oopsTitle, message: message, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: Strings.Common.ok, style: .default))
             
             if let retry {
-                alert.addAction(UIAlertAction(title: "Retry", style: .default) { _ in retry() })
+                alert.addAction(UIAlertAction(title: Strings.Common.retry, style: .default) { _ in retry() })
             }
             
             self.present(alert, animated: true)

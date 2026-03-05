@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 import Kingfisher
 
-class DescriptionView: UIViewController {
+final class DescriptionView: UIViewController {
     private enum Constants {
         static let fontSize: CGFloat = 16.0
         static let descriptionPadding: CGFloat = 16.0
@@ -207,12 +207,12 @@ class DescriptionView: UIViewController {
     }
     
     private func showImageErrorUI(message: String) {
-        let alert = UIAlertController(title: "Image failed to load", message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
+        let alert = UIAlertController(title: Strings.Alert.imageLoadFailedTitle, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: Strings.Common.ok, style: .default) { [weak self] _ in
             guard let self else { return }
             self.dismiss(animated: false)
         })
-        alert.addAction(UIAlertAction(title: "Retry", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: Strings.Common.retry, style: .default) { [weak self] _ in
             guard let self else { return }
             self.loadImage(with: self.viewModel.currentPhoto.urls.regular)
         })
@@ -223,17 +223,17 @@ class DescriptionView: UIViewController {
         if case .requestError(let reason) = error {
             switch reason {
             case .taskCancelled:
-                return "Request was cancelled."
+                return Strings.Error.requestCancelled
             default:
-                return "Network issue while loading the image."
+                return Strings.Error.networkIssue
             }
         }
         if case .responseError = error {
-            return "Server returned an invalid response."
+            return Strings.Error.invalidResponse
         }
         if case .cacheError = error {
-            return "Cache error."
+            return Strings.Error.cacheError
         }
-        return "Could not load the image. Please try again."
+        return Strings.Error.imageLoadGeneric
     }
 }
