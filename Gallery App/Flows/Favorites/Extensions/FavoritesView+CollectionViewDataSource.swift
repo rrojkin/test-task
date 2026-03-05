@@ -24,6 +24,11 @@ extension FavoritesView: UICollectionViewDataSource {
         let viewModel = PhotoCollectionViewModel(isLiked: isLiked, url: url) {
             self.viewModel.toggleLike(with: item.photo.id)
         }
+        
+        viewModel.showAlert = { alert in
+            self.present(alert, animated: true)
+        }
+        
         cell.configure(with: viewModel)
         return cell
     }

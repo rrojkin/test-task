@@ -18,9 +18,15 @@ extension MainView: UICollectionViewDataSource {
         if self.viewModel.sharedPhotosStore.count > 0 {
             // urls.small looks much much better
             let photoString = self.viewModel.sharedPhotosStore.photos[indexPath.item].urls.thumb
-            cell.configure(with:PhotoCollectionViewModel(isLiked: self.viewModel.isLiked(at: indexPath.item), url: photoString, onLikeTapped: {
+            let vm = PhotoCollectionViewModel(isLiked: self.viewModel.isLiked(at: indexPath.item), url: photoString, onLikeTapped: {
                 self.viewModel.toggleLike(at: indexPath.item)
-            }))
+            })
+            
+            vm.showAlert = { alert in
+                self.present(alert, animated: true)
+            }
+            
+            cell.configure(with: vm)
         }
         return cell
     }
