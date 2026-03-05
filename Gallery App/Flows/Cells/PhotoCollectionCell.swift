@@ -123,14 +123,36 @@ final class PhotoCollectionCell: UICollectionViewCell {
         
         photoImageView.kf.setImage(with: url) { result in
             switch result {
-            case .success(let value):
-                print("Loaded:", value.source.url?.absoluteString ?? "")
+            case .success(_):
                 self.likeImageView.isHidden = false
                 self.loadIndicator.stopAnimating()
             case .failure(let error):
-                print("Failed:", error)
+                self.likeImageView.isHidden = true
+                self.showError(message: error.userMessage) { [weak self] in
+                    guard let url = self?.viewModel?.url else { return }
+                    self?.loadImage(with: url)
+                }
             }
         }
+    }
+    
+    private func showError(message: String, retry: (() -> Void)?) {
+        
+        let alert = UIAlertController(
+            title: Strings.Alert.imageLoadFailedTitle,
+            message: message,
+            preferredStyle: .alert
+        )
+        
+        alert.addAction(UIAlertAction(title: Strings.Common.ok, style: .default))
+        
+        if let retry {
+            alert.addAction(UIAlertAction(title: Strings.Common.retry, style: .default) { _ in
+                retry()
+            })
+        }
+        
+        self.viewModel?.showAlert?(alert)
     }
     
     @objc private func heartTapped(_ recognizer: UITapGestureRecognizer) {

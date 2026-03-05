@@ -12,6 +12,7 @@ final class PhotoCollectionViewModel {
     var isLiked: Bool = false
     var url: String = ""
     var onLikeTapped: (() -> Void)?
+    var showAlert: ((UIAlertController) -> Void)?
     
     init(isLiked: Bool, url: String, onLikeTapped: (() -> Void)? = nil) {
         self.isLiked = isLiked
