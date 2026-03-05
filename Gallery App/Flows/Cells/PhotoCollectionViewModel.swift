@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-class PhotoCollectionViewModel {
+final class PhotoCollectionViewModel {
     var isLiked: Bool = false
     var url: String = ""
     var onLikeTapped: (() -> Void)?
@@ -17,5 +17,10 @@ class PhotoCollectionViewModel {
         self.isLiked = isLiked
         self.url = url
         self.onLikeTapped = onLikeTapped
+    }
+    
+    func toggleLike() {
+        isLiked.toggle()
+        onLikeTapped?()
     }
 }

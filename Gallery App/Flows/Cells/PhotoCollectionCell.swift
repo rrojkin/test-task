@@ -8,27 +8,41 @@
 import UIKit
 import Kingfisher
 
-class PhotoCollectionCell: UICollectionViewCell {
+final class PhotoCollectionCell: UICollectionViewCell {
+    private enum Constants {
+        static let likeShadowRadius: CGFloat = 5.0
+        static let likeShadowOpacity: Float = 0.2
+        
+        static let likeImagePadding: CGFloat = 8.0
+        static let likeImageSize: CGFloat = 32.0
+        
+        static let loadIndicatorSize: CGFloat = 32.0
+    }
+    
+    private enum Icons {
+        static let heart = "heart"
+        static let heartFill = "heart.fill"
+    }
     
     private var viewModel: PhotoCollectionViewModel?
     
-    let photoImageView: UIImageView = {
+    private let photoImageView: UIImageView = {
         let image = UIImageView()
         image.translatesAutoresizingMaskIntoConstraints = false
         return image
     }()
     
-    lazy var likeImageView: UIImageView = {
+    private lazy var likeImageView: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         image.translatesAutoresizingMaskIntoConstraints = false
-        image.image = UIImage(systemName: "heart")
+        image.image = UIImage(systemName: Icons.heart)
         image.tintColor = .white
         image.isHidden = true
         image.layer.shadowColor = UIColor.black.cgColor
-        image.layer.shadowRadius = 5
-        image.layer.shadowOffset = .init(width: 0, height: 0)
-        image.layer.shadowOpacity = 0.2
+        image.layer.shadowRadius = Constants.likeShadowRadius
+        image.layer.shadowOffset = .zero
+        image.layer.shadowOpacity = Constants.likeShadowOpacity
         
         image.isUserInteractionEnabled = true
         let tap = UITapGestureRecognizer(target: self, action: #selector(heartTapped(_:)))
@@ -59,10 +73,10 @@ class PhotoCollectionCell: UICollectionViewCell {
     
     private func setupConstraint() {
         NSLayoutConstraint.activate([
-            likeImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -8.0),
-            likeImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor,constant: -8.0),
-            likeImageView.heightAnchor.constraint(equalToConstant: 32.0),
-            likeImageView.widthAnchor.constraint(equalToConstant: 32.0)
+            likeImageView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -Constants.likeImagePadding),
+            likeImageView.trailingAnchor.constraint(equalTo: self.trailingAnchor,constant: -Constants.likeImagePadding),
+            likeImageView.heightAnchor.constraint(equalToConstant: Constants.likeImageSize),
+            likeImageView.widthAnchor.constraint(equalToConstant: Constants.likeImageSize)
         ])
         
         NSLayoutConstraint.activate([
@@ -75,8 +89,8 @@ class PhotoCollectionCell: UICollectionViewCell {
         NSLayoutConstraint.activate([
             loadIndicator.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             loadIndicator.centerYAnchor.constraint(equalTo: self.centerYAnchor),
-            loadIndicator.widthAnchor.constraint(equalToConstant: 32.0),
-            loadIndicator.heightAnchor.constraint(equalToConstant: 32.0)
+            loadIndicator.widthAnchor.constraint(equalToConstant: Constants.loadIndicatorSize),
+            loadIndicator.heightAnchor.constraint(equalToConstant: Constants.loadIndicatorSize)
         ])
     }
     
@@ -95,7 +109,7 @@ class PhotoCollectionCell: UICollectionViewCell {
     func configure(with viewModel: PhotoCollectionViewModel) {
         self.viewModel = viewModel
         guard let vm = self.viewModel else { return }
-        self.likeImageView.image = vm.isLiked ? UIImage(systemName: "heart.fill") : UIImage(systemName: "heart")
+        self.likeImageView.image = vm.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
         loadImage(with: vm.url)
     }
     
@@ -120,9 +134,8 @@ class PhotoCollectionCell: UICollectionViewCell {
     }
     
     @objc private func heartTapped(_ recognizer: UITapGestureRecognizer) {
-        let heartFilled = UIImage(systemName: "heart.fill")
-        let heartEmpty = UIImage(systemName: "heart")
-        self.viewModel?.onLikeTapped?()
-        likeImageView.image = (likeImageView.image == heartEmpty) ? heartFilled : heartEmpty
+        guard let vm = self.viewModel else { return }
+        vm.toggleLike()
+        likeImageView.image = vm.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
     }
 }
