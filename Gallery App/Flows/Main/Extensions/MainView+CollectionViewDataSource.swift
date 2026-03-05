@@ -10,7 +10,7 @@ import UIKit
 
 extension MainView: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return self.viewModel.sharedPhotosStore.count == 0 ? 20 : self.viewModel.sharedPhotosStore.count
+        return self.viewModel.sharedPhotosStore.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -31,9 +31,10 @@ extension MainView: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let screenWidth = UIScreen.main.bounds.width * 0.5
+        let defaultHeight = 250.0
         
         if self.viewModel.sharedPhotosStore.photos.isEmpty {
-            return CGSize(width: UIScreen.main.bounds.width * 0.5, height: 250)
+            return CGSize(width: screenWidth, height: defaultHeight)
         }
         
         let multiplier = CGFloat(self.viewModel.sharedPhotosStore.photos[indexPath.item].height) / CGFloat(self.viewModel.sharedPhotosStore.photos[indexPath.item].width)

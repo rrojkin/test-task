@@ -13,8 +13,9 @@ extension MainView: MasonryLayoutDelegate {
     func collectionView(_ collectionView: UICollectionView,
                         heightForItemAt indexPath: IndexPath,
                         columnWidth: CGFloat) -> CGFloat {
+        let defaultHeight: CGFloat = 250.0
         
-        guard viewModel.sharedPhotosStore.count > 0 else { return 250 }
+        guard viewModel.sharedPhotosStore.count > 0 else { return defaultHeight }
         
         let photo = viewModel.sharedPhotosStore.photos[indexPath.item]
         let ratio = CGFloat(photo.height) / CGFloat(photo.width)
