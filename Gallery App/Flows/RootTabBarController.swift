@@ -9,6 +9,10 @@ import Foundation
 import UIKit
 
 final class RootTabBarController: UITabBarController {
+    private enum Icons {
+        static let photoRect = "photo.on.rectangle"
+        static let heart = "heart"
+    }
     
     private let layout: MasonryLayout = MasonryLayout()
     private let likedStore: FavoritesStore = CoreDataFavoritesStore()
@@ -22,20 +26,20 @@ final class RootTabBarController: UITabBarController {
     private func setupTabs() {
         let vm = MainViewModel(photosStore: photosStore, likedStore: likedStore)
         let mainVC = MainView(vm: vm)
-        mainVC.title = "All"
+        mainVC.title = Strings.Tab.all
         let mainNav = UINavigationController(rootViewController: mainVC)
         mainNav.tabBarItem = UITabBarItem(
-            title: "All",
-            image: UIImage(systemName: "photo.on.rectangle"),
+            title: Strings.Tab.all,
+            image: UIImage(systemName: Icons.photoRect),
             tag: 0
         )
         
         let favoritesVC = FavoritesView(viewModel: FavoritesViewModel(photosStore: photosStore, likedStore: likedStore))
-        favoritesVC.title = "Favorites"
+        favoritesVC.title = Strings.Tab.favorites
         let favoritesNav = UINavigationController(rootViewController: favoritesVC)
         favoritesNav.tabBarItem = UITabBarItem(
-            title: "Favorites",
-            image: UIImage(systemName: "heart"),
+            title: Strings.Tab.favorites,
+            image: UIImage(systemName: Icons.heart),
             tag: 1
         )
         
