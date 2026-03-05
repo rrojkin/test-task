@@ -6,20 +6,24 @@
 //
 
 import Foundation
+import Kingfisher
 
 enum DescriptionUpdate {
     case reloadAll
     case reloadItem(Int)
 }
 
-protocol DescriptionViewModelProtocol {
-    var currentPhoto: Photo { get }
-    var ratio: CGFloat { get }
-    var isLiked: Bool { get }
-    
+protocol DescriptionViewModelProtocol: AnyObject {
     var onUpdate: ((DescriptionUpdate) -> Void)? { get set }
+    var onStateChanged: ((DescriptionViewState) -> Void)? { get set }
+    var onError: ((String, (() -> Void)?) -> Void)? { get set }
+    var onClose: (() -> Void)? { get set }
     
-    func goNext() -> Bool
-    func goPrev() -> Bool
-    func toggleLike()
+    func onAppear()
+    func didTapLike()
+    func didSwipeLeft()
+    func didSwipeRight()
+    
+    func imageDidLoad()
+    func imageFailed(_ error: KingfisherError)
 }
