@@ -1,0 +1,26 @@
+/* 
+  Localizable.strings
+  Gallery App
+
+  Created by Antony Razhnou on 3/5/26.
+  
+*/
+
+// Tab name
+"tab.all" = "All";
+"tab.favorites" = "Favorites";
+
+// Buttons
+"common.ok" = "OK";
+"common.retry" = "Retry";
+
+// Alerts
+"alert.oops.title" = "Oops";
+"alert.imageLoadFailed.title" = "Image failed to load";
+
+// Image loading errors
+"error.requestCancelled" = "Request was cancelled.";
+"error.networkIssue" = "Network issue while loading the image.";
+"error.invalidResponse" = "Server returned an invalid response.";
+"error.cacheError" = "Cache error.";
+"error.imageLoadGeneric" = "Could not load the image. Please try again.";
