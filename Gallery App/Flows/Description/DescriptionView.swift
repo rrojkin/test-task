@@ -10,6 +10,23 @@ import UIKit
 import Kingfisher
 
 class DescriptionView: UIViewController {
+    private enum Constants {
+        static let fontSize: CGFloat = 16.0
+        static let descriptionPadding: CGFloat = 16.0
+        static let likeButtonSize: CGFloat = 48.0
+        static let indicatorSize: CGFloat = 32.0
+        static let shadowRadius: CGFloat = 35.0
+        static let shadowOpacity: Float = 1.0
+        static let likeShadowRadius: CGFloat = 5.0
+        static let likeShadowOpacity: Float = 0.2
+        static let overlayAlpha: CGFloat = 0.65
+    }
+    
+    private enum Icons {
+        static let heart = "heart"
+        static let heartFill = "heart.fill"
+    }
+    
     let viewModel: DescriptionViewModelProtocol
     
     init(viewModel: DescriptionViewModelProtocol) {
@@ -29,19 +46,18 @@ class DescriptionView: UIViewController {
         image.contentMode = .scaleAspectFit
         image.backgroundColor = .clear
         image.layer.shadowColor = UIColor.black.cgColor
-        image.layer.shadowOpacity = 1.0
-        image.layer.shadowRadius = 35.0
+        image.layer.shadowOpacity = Constants.shadowOpacity
+        image.layer.shadowRadius = Constants.shadowRadius
         return image
     }()
     
     let descrLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = UIFont.systemFont(ofSize: 16.0)
-        label.numberOfLines = -1
+        label.font = UIFont.systemFont(ofSize: Constants.fontSize)
+        label.numberOfLines = 0
         label.textColor = .white
         label.textAlignment = .center
-        label.text = "Test text"
         label.isHidden = true
         return label
     }()
@@ -50,13 +66,13 @@ class DescriptionView: UIViewController {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         image.translatesAutoresizingMaskIntoConstraints = false
-        image.image = UIImage(systemName: "heart")
+        image.image = UIImage(systemName: Icons.heart)
         image.tintColor = .white
         image.isHidden = true
         image.layer.shadowColor = UIColor.black.cgColor
-        image.layer.shadowRadius = 5
-        image.layer.shadowOffset = .init(width: 0, height: 0)
-        image.layer.shadowOpacity = 0.2
+        image.layer.shadowRadius = Constants.likeShadowRadius
+        image.layer.shadowOffset = .zero
+        image.layer.shadowOpacity = Constants.likeShadowOpacity
         
         image.isUserInteractionEnabled = true
         let tap = UITapGestureRecognizer(target: self, action: #selector(heartTapped(_:)))
@@ -75,7 +91,7 @@ class DescriptionView: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.view.backgroundColor = .black.withAlphaComponent(0.65)
+        self.view.backgroundColor = UIColor.black.withAlphaComponent(Constants.overlayAlpha)
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(backgroundTapped))
         self.view.addGestureRecognizer(tap)
@@ -94,18 +110,18 @@ class DescriptionView: UIViewController {
         dismiss(animated: false)
     }
     
-    func setupView() {
+    private func setupView() {
         self.view.addSubview(imageView)
         self.view.addSubview(descrLabel)
         self.view.addSubview(likeImageView)
         self.view.addSubview(loadIndicator)
         
-        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: "heart.fill") : UIImage(systemName: "heart")
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
         self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
         loadImage(with: self.viewModel.currentPhoto.urls.regular)
     }
     
-    func setupConstraints() {
+    private func setupConstraints() {
         NSLayoutConstraint.activate([
             imageView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
             imageView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
@@ -119,24 +135,24 @@ class DescriptionView: UIViewController {
         imageHeightConstraint?.isActive = true
 
         NSLayoutConstraint.activate([
-            descrLabel.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 16),
-            descrLabel.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -16),
-            descrLabel.topAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: 16),
-            descrLabel.bottomAnchor.constraint(lessThanOrEqualTo: self.view.bottomAnchor, constant: -16)
+            descrLabel.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: Constants.descriptionPadding),
+            descrLabel.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -Constants.descriptionPadding),
+            descrLabel.topAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: Constants.descriptionPadding),
+            descrLabel.bottomAnchor.constraint(lessThanOrEqualTo: self.view.bottomAnchor, constant: -Constants.descriptionPadding)
         ])
         
         NSLayoutConstraint.activate([
-            likeImageView.bottomAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: -16.0),
-            likeImageView.trailingAnchor.constraint(equalTo: self.imageView.trailingAnchor,constant: -16.0),
-            likeImageView.heightAnchor.constraint(equalToConstant: 48.0),
-            likeImageView.widthAnchor.constraint(equalToConstant: 48.0)
+            likeImageView.bottomAnchor.constraint(equalTo: self.imageView.bottomAnchor, constant: -Constants.descriptionPadding),
+            likeImageView.trailingAnchor.constraint(equalTo: self.imageView.trailingAnchor,constant: -Constants.descriptionPadding),
+            likeImageView.heightAnchor.constraint(equalToConstant: Constants.likeButtonSize),
+            likeImageView.widthAnchor.constraint(equalToConstant: Constants.likeButtonSize)
         ])
         
         NSLayoutConstraint.activate([
             loadIndicator.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
             loadIndicator.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
-            loadIndicator.widthAnchor.constraint(equalToConstant: 32.0),
-            loadIndicator.heightAnchor.constraint(equalToConstant: 32.0)
+            loadIndicator.widthAnchor.constraint(equalToConstant: Constants.indicatorSize),
+            loadIndicator.heightAnchor.constraint(equalToConstant: Constants.indicatorSize)
         ])
     }
     
@@ -162,10 +178,8 @@ class DescriptionView: UIViewController {
     }
     
     @objc private func heartTapped(_ recognizer: UITapGestureRecognizer) {
-        let heartFilled = UIImage(systemName: "heart.fill")
-        let heartEmpty = UIImage(systemName: "heart")
         self.viewModel.toggleLike()
-        likeImageView.image = (likeImageView.image == heartEmpty) ? heartFilled : heartEmpty
+        likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
     }
     
     @objc private func swipeLeft() {
@@ -176,12 +190,12 @@ class DescriptionView: UIViewController {
         if self.viewModel.goPrev() { updateUI() }
     }
     
-    func updateUI() {
+    private func updateUI() {
         self.descrLabel.isHidden = true
         self.likeImageView.isHidden = true
         
         self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
-        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: "heart.fill") : UIImage(systemName: "heart")
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
         
         imageHeightConstraint?.isActive = false
         imageHeightConstraint = imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor, multiplier: self.viewModel.ratio)

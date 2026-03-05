@@ -8,12 +8,13 @@
 import Foundation
 import UIKit
 
-extension FavoritesView: MasonryLayoutDelegate {
+extension FavoritesView: MasonryLayoutDelegate {    
     func collectionView(_ collectionView: UICollectionView,
                         heightForItemAt indexPath: IndexPath,
                         columnWidth: CGFloat) -> CGFloat {
+        let defaultHeight: CGFloat = 250.0
         
-        guard !viewModel.getAllLiked().isEmpty else { return 250 }
+        guard !viewModel.getAllLiked().isEmpty else { return defaultHeight }
         
         let photo = viewModel.getItem(at: indexPath.item).photo
         let ratio = CGFloat(photo.height) / CGFloat(photo.width)
