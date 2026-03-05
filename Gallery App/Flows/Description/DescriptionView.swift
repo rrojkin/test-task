@@ -66,7 +66,7 @@ class DescriptionView: UIViewController {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         image.translatesAutoresizingMaskIntoConstraints = false
-        image.image = UIImage(named: Icons.heart)
+        image.image = UIImage(systemName: Icons.heart)
         image.tintColor = .white
         image.isHidden = true
         image.layer.shadowColor = UIColor.black.cgColor
@@ -116,7 +116,7 @@ class DescriptionView: UIViewController {
         self.view.addSubview(likeImageView)
         self.view.addSubview(loadIndicator)
         
-        self.likeImageView.image = self.viewModel.isLiked ? UIImage(named: Icons.heartFill) : UIImage(named: Icons.heart)
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
         self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
         loadImage(with: self.viewModel.currentPhoto.urls.regular)
     }
@@ -179,7 +179,7 @@ class DescriptionView: UIViewController {
     
     @objc private func heartTapped(_ recognizer: UITapGestureRecognizer) {
         self.viewModel.toggleLike()
-        likeImageView.image = self.viewModel.isLiked ? UIImage(named: Icons.heartFill) : UIImage(named: Icons.heart)
+        likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
     }
     
     @objc private func swipeLeft() {
@@ -195,7 +195,7 @@ class DescriptionView: UIViewController {
         self.likeImageView.isHidden = true
         
         self.descrLabel.text = self.viewModel.currentPhoto.description ?? ""
-        self.likeImageView.image = self.viewModel.isLiked ? UIImage(named: Icons.heartFill) : UIImage(named: Icons.heart)
+        self.likeImageView.image = self.viewModel.isLiked ? UIImage(systemName: Icons.heartFill) : UIImage(systemName: Icons.heart)
         
         imageHeightConstraint?.isActive = false
         imageHeightConstraint = imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor, multiplier: self.viewModel.ratio)
