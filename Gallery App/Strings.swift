@@ -31,4 +31,8 @@ enum Strings {
         static let cacheError = NSLocalizedString("error.cacheError", comment: "")
         static let imageLoadGeneric = NSLocalizedString("error.imageLoadGeneric", comment: "")
     }
+    
+    enum Label {
+        static let noLikedLabel = NSLocalizedString("screen.noLiked", comment: "")
+    }
 }
